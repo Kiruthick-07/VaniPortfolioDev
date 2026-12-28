@@ -25,6 +25,7 @@ function App() {
         <Status />
         <BrowseProduct />
         <Consult />
+        <LatestArrivals />
         {/* <Clothings4U /> */}
     
       </main>
