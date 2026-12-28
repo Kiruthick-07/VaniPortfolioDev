@@ -174,7 +174,7 @@ function TextileArtwork({ product, idSuffix = 'orig' }) {
   )
 }
 
-// Display new products in a seamless infinite auto-scrolling carousel with top-right navigation controls.
+// Display new products in a seamless infinite auto-scrolling carousel.
 export default function LatestArrivals() {
   const trackRef = useRef(null)
   const scrollPosRef = useRef(0)
@@ -250,32 +250,6 @@ export default function LatestArrivals() {
     }
   }, [])
 
-  const scrollProducts = (direction) => {
-    const track = trackRef.current
-    const firstProduct = track && track.querySelector('.latest-product')
-    if (!track || !firstProduct) return
-
-    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0
-    const cardStep = firstProduct.getBoundingClientRect().width + gap
-    const loopWidth = getLoopWidth(track)
-
-    pauseTemporarily(1200)
-
-    if (loopWidth > 0) {
-      if (direction < 0 && track.scrollLeft < cardStep) {
-        track.scrollTo({ left: track.scrollLeft + loopWidth, behavior: 'instant' })
-      } else if (direction > 0 && track.scrollLeft >= loopWidth) {
-        track.scrollTo({ left: track.scrollLeft - loopWidth, behavior: 'instant' })
-      }
-    }
-
-    scrollPosRef.current = track.scrollLeft
-    track.scrollBy({
-      left: direction * cardStep,
-      behavior: 'smooth',
-    })
-  }
-
   const toggleFavorite = (productId) => {
     setFavorites((current) => (
       current.includes(productId)
@@ -325,16 +299,6 @@ export default function LatestArrivals() {
           <p>Just in from the looms</p>
         </div>
         <div className="latest-arrivals-actions">
-          <button type="button" className="arrival-arrow" aria-label="Previous arrivals" onClick={() => scrollProducts(-1)}>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <path d="m15 5-7 7 7 7" />
-            </svg>
-          </button>
-          <button type="button" className="arrival-arrow" aria-label="Next arrivals" onClick={() => scrollProducts(1)}>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <path d="m9 5 7 7-7 7" />
-            </svg>
-          </button>
           <a className="arrivals-view-all" href="#collection">View all</a>
         </div>
       </div>
