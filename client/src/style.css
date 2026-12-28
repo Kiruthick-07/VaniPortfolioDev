@@ -131,6 +131,10 @@ a {
   line-height: 1.28;
 }
 
+.collections-row {
+  display: contents;
+}
+
 .collection-card {
   min-width: 0;
   text-align: center;
@@ -2160,9 +2164,59 @@ a {
   }
 
   .collections-section {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 16px;
-    padding: 38px 20px;
+    display: block;
+    padding: 28px 16px;
+  }
+
+  .collections-intro {
+    margin-bottom: 18px;
+    padding-left: 0;
+    text-align: left;
+  }
+
+  .collections-rule {
+    margin: 15px 0 13px;
+  }
+
+  .collections-intro h2 {
+    font-size: clamp(28px, 7vw, 34px);
+  }
+
+  .collections-intro h2 br {
+    display: none;
+  }
+
+  .collections-intro p {
+    font-size: 14px;
+  }
+
+  .collections-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .collections-row .collection-card {
+    flex: 0 0 clamp(125px, 36vw, 145px);
+    scroll-snap-align: start;
+  }
+
+  .collection-picture {
+    width: min(100%, 135px);
+  }
+
+  .collection-name {
+    margin-top: 8px;
+    font-size: 18px;
+  }
+
+  .collection-explore {
+    gap: 4px;
+    margin-top: 5px;
+    font-size: 11px;
   }
 
   .status-section {
@@ -2209,20 +2263,8 @@ a {
     border-right: 1px solid #e3d2b9;
   }
 
-  .collections-intro h2 {
-    font-size: 42px;
-  }
-
-  .collection-picture {
-    width: min(100%, 160px);
-  }
-
-  .collection-name {
-    font-size: 23px;
-  }
-
   .collection-explore {
-    font-size: 13px;
+    font-size: 11px;
   }
 
   .shipping-strip {

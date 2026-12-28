@@ -47,23 +47,25 @@ export default function Collections() {
         <p>Discover something<br className="collections-desktop-break" /> beautiful for everyone.</p>
       </div>
 
-      {collections.map((collection) => (
-        <article className="collection-card" id={collection.id} key={collection.id}>
-          <a className="collection-card-link" href={`#${collection.id}`} aria-label={`Explore ${collection.name} collection`}>
-            <span className="collection-picture" style={{ backgroundColor: collection.background }}>
-              <img
-                src={collection.image}
-                alt={collection.imageAlt}
-                style={{ objectPosition: collection.imagePosition }}
-              />
-            </span>
-            <span className="collection-name">{collection.name}</span>
-            <span className="collection-explore">
-              Explore Collection <span aria-hidden="true">→</span>
-            </span>
-          </a>
-        </article>
-      ))}
+      <div className="collections-row">
+        {collections.map((collection) => (
+          <article className="collection-card" id={collection.id} key={collection.id}>
+            <a className="collection-card-link" href={`#${collection.id}`} aria-label={`Explore ${collection.name} collection`}>
+              <span className="collection-picture" style={{ backgroundColor: collection.background }}>
+                <img
+                  src={collection.image}
+                  alt={collection.imageAlt}
+                  style={{ objectPosition: collection.imagePosition }}
+                />
+              </span>
+              <span className="collection-name">{collection.name}</span>
+              <span className="collection-explore">
+                Explore Collection <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          </article>
+        ))}
+      </div>
     </section>
   )
 }
