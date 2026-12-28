@@ -2345,17 +2345,7 @@ a {
   }
 
   .hero-arrow {
-    top: 42% !important;
-    width: 42px !important;
-    height: 42px !important;
-  }
-
-  .hero-arrow-left {
-    left: 15px !important;
-  }
-
-  .hero-arrow-right {
-    right: 15px !important;
+    display: none !important;
   }
 
   .hero-indicators {
