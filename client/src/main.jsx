@@ -7,6 +7,7 @@ import Consult from './Consult.jsx'
 import Footer from './Footer.jsx'
 import Hero from './Hero.jsx'
 import LatestArrivals from './LatestArrivals.jsx'
+import Trendingnow from './Trendingnow.jsx'
 import Navbar from './Navbar.jsx'
 import Status from './Status.jsx'
 import './style.css'
@@ -25,7 +26,7 @@ function App() {
         <Status />
         <BrowseProduct />
         <Consult />
-        <LatestArrivals />
+        <Trendingnow />
         {/* <Clothings4U /> */}
     
       </main>
